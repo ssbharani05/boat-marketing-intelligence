@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>boAt War Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+:root{
+  --blue:#00D9FF;--red:#E8173A;--orange:#FF6B35;--green:#4CAF50;--gold:#FFD700;--blue2:#1E90FF;
+  --bg:#0A0A0A;--card:rgba(255,255,255,0.02);--border:rgba(255,255,255,0.07);--text:#FFFFFF;--muted:#8B92A8;
+}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;min-height:100vh;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:#0A0A0A;}
+::-webkit-scrollbar-thumb{background:rgba(0,217,255,0.3);border-radius:2px;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:240px;height:100vh;background:rgba(8,10,14,0.95);backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:2rem 1.5rem;z-index:100;display:flex;flex-direction:column;gap:0.3rem;overflow-y:auto;}
+.logo-wrap{margin-bottom:2rem;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:0.2em;background:linear-gradient(90deg,#00D9FF 0%,#ffffff 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.logo-sub{font-size:0.48rem;letter-spacing:0.28em;color:#3a4560;text-transform:uppercase;margin-top:0.3rem;}
+.nav-divider{height:1px;background:var(--border);margin:0.8rem 0;}
+.nav-label{font-size:0.48rem;letter-spacing:0.22em;color:#2a3040;text-transform:uppercase;padding:0 1rem;margin-bottom:0.3rem;}
+.nav-item{padding:0.65rem 1rem;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-left:2px solid transparent;transition:all 0.2s;border-radius:0 6px 6px 0;display:flex;align-items:center;gap:0.7rem;}
+.nav-item:hover{color:#fff;background:rgba(0,217,255,0.05);border-left-color:rgba(0,217,255,0.3);}
+.nav-item.active{color:var(--blue);background:rgba(0,217,255,0.08);border-left-color:var(--blue);font-weight:600;}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:0.7;flex-shrink:0;transition:all 0.2s;}
+.nav-item.active .nav-dot{box-shadow:0 0 6px currentColor;}
+.sidebar-meta{margin-top:auto;padding-top:1.2rem;border-top:1px solid var(--border);font-size:0.5rem;color:#2a3040;line-height:2.4;letter-spacing:0.06em;}
+
+/* MAIN */
+.main{margin-left:240px;min-height:100vh;}
+.page{display:none;}
+.page.active{display:block;animation:fadeUp 0.35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* HERO */
+.hero{position:relative;width:100%;height:340px;overflow:hidden;display:flex;align-items:flex-end;padding:3rem 3.5rem;transition:transform 0.8s ease;}
+.hero:hover{transform:scale(1.005);}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.72) 25%,rgba(0,0,0,0.32) 60%,rgba(0,0,0,0.08) 100%),linear-gradient(180deg,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.15) 40%,rgba(0,0,0,0.88) 100%);}
+.hero::after{content:'';position:absolute;width:700px;height:700px;right:-150px;top:-200px;background:radial-gradient(circle,rgba(0,217,255,0.14),transparent 68%);filter:blur(50px);z-index:0;}
+.hero-content{position:relative;z-index:2;max-width:650px;}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(14px);padding:0.35rem 1rem;border-radius:999px;font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:1rem;}
+.hero-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 4px var(--blue);}50%{opacity:0.3;box-shadow:none;}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:6rem;line-height:0.9;letter-spacing:0.08em;background:linear-gradient(180deg,#FFFFFF 0%,#D6F8FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.8rem;}
+.hero-sub{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+
+/* HERO BACKGROUNDS */
+.hero-home{background-image:url("./assets/command.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-home::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,217,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,0.04) 1px,transparent 1px);background-size:50px 50px;z-index:0;}
+.hero-home .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.7) 30%,rgba(0,0,0,0.2) 70%,transparent 100%),linear-gradient(180deg,transparent 30%,rgba(0,0,0,0.95) 100%),radial-gradient(ellipse at 85% 30%,rgba(0,217,255,0.18) 0%,transparent 55%);}
+
+.hero-rfm{background-image:url("./assets/tribe.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-rfm::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(138,43,226,0.08) 1px,transparent 1px);background-size:28px 28px;z-index:0;}
+.hero-rfm .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.6) 35%,transparent 70%),linear-gradient(180deg,transparent 20%,rgba(0,0,0,0.95) 100%),radial-gradient(ellipse at 75% 40%,rgba(138,43,226,0.22) 0%,transparent 52%);}
+.hero-rfm::after{background:radial-gradient(circle,rgba(138,43,226,0.12),transparent 68%)!important;}
+
+.hero-attr{background-image:url("./assets/channel.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-attr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,217,255,0.025) 0px,rgba(0,217,255,0.025) 1px,transparent 1px,transparent 24px);z-index:0;}
+.hero-attr .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.65) 30%,transparent 65%),linear-gradient(180deg,transparent 20%,rgba(0,0,0,0.95) 100%),linear-gradient(120deg,rgba(0,217,255,0.16) 0%,transparent 50%);}
+
+.hero-clv{background-image:url("./assets/premium.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-clv::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,215,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,0.03) 1px,transparent 1px);background-size:60px 60px;z-index:0;}
+.hero-clv .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.65) 35%,transparent 65%),linear-gradient(180deg,transparent 20%,rgba(0,0,0,0.95) 100%),radial-gradient(ellipse at 80% 30%,rgba(255,215,0,0.16) 0%,transparent 50%);}
+.hero-clv::after{background:radial-gradient(circle,rgba(255,215,0,0.12),transparent 68%)!important;}
+
+.hero-sent{background-image:url("./assets/sentiment.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-sent::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;border:1px solid rgba(0,217,255,0.07);top:50%;left:65%;transform:translate(-50%,-50%);box-shadow:0 0 0 50px rgba(0,217,255,0.04),0 0 0 100px rgba(0,217,255,0.025),0 0 0 150px rgba(0,217,255,0.012);z-index:0;}
+.hero-sent .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.65) 35%,rgba(0,0,0,0.25) 65%,transparent 100%),linear-gradient(180deg,transparent 20%,rgba(0,0,0,0.92) 100%);}
+
+.hero-mmm{background-image:url("./assets/mmm.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-mmm::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 44px,rgba(255,107,53,0.04) 44px,rgba(255,107,53,0.04) 45px),repeating-linear-gradient(90deg,transparent,transparent 44px,rgba(0,217,255,0.04) 44px,rgba(0,217,255,0.04) 45px);z-index:0;}
+.hero-mmm .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.65) 30%,transparent 65%),linear-gradient(180deg,transparent 20%,rgba(0,0,0,0.95) 100%),radial-gradient(ellipse at 78% 35%,rgba(255,107,53,0.14) 0%,transparent 50%);}
+.hero-mmm::after{background:radial-gradient(circle,rgba(255,107,53,0.1),transparent 68%)!important;}
+
+.hero-fore{background-image:url("./assets/future.jpg");background-size:cover;background-position:right center;filter:saturate(1.05) contrast(1.08) brightness(0.88);}
+.hero-fore::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,217,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,0.035) 1px,transparent 1px);background-size:70px 70px;z-index:0;}
+.hero-fore .hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.65) 30%,transparent 65%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.95) 100%),radial-gradient(ellipse at 60% 0%,rgba(0,217,255,0.2) 0%,transparent 55%);}
+
+/* CONTENT */
+.content-area{padding:2.5rem 3rem;}
+
+/* METRICS */
+.metrics{display:grid;gap:1rem;margin-bottom:2rem;}
+.metrics-5{grid-template-columns:repeat(5,1fr);}
+.metrics-4{grid-template-columns:repeat(4,1fr);}
+.metrics-3{grid-template-columns:repeat(3,1fr);}
+.metrics-2{grid-template-columns:repeat(2,1fr);}
+.metric-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));backdrop-filter:blur(18px);border:1px solid var(--border);border-left:2px solid var(--blue);padding:1.3rem 1.5rem;transition:all 0.25s;cursor:default;}
+.metric-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,217,255,0.6),transparent);}
+.metric-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.5),0 0 20px rgba(0,217,255,0.06);border-color:rgba(0,217,255,0.2);}
+.metric-label{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+.metric-value{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;background:linear-gradient(135deg,#ffffff 0%,#90eaff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.05em;line-height:1;}
+.metric-delta{font-size:0.58rem;color:var(--green);margin-top:0.4rem;letter-spacing:0.05em;}
+.metric-delta.warn{color:var(--orange);}
+.metric-delta.bad{color:var(--red);}
+
+/* SECTION TAG */
+.section-tag{font-size:0.52rem;letter-spacing:0.22em;text-transform:uppercase;color:#3a4560;border-bottom:1px solid var(--border);padding-bottom:0.5rem;margin:2rem 0 1.2rem;}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;}
+.grid-1{margin-bottom:1.5rem;}
+
+/* CHART CARD */
+.chart-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));backdrop-filter:blur(18px);border:1px solid var(--border);padding:1.5rem;transition:all 0.25s;}
+.chart-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,217,255,0.4),transparent);}
+.chart-card:hover{border-color:rgba(0,217,255,0.15);box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.chart-card h3{font-size:0.52rem;letter-spacing:0.18em;color:#3a4560;margin-bottom:1.2rem;text-transform:uppercase;}
+
+/* ALERTS */
+.alerts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+.alert-box{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));backdrop-filter:blur(12px);border:1px solid var(--border);border-left:2px solid var(--blue);padding:1.1rem 1.3rem;font-size:0.76rem;line-height:1.9;color:#8892A8;transition:all 0.25s;}
+.alert-box::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,217,255,0.3),transparent);}
+.alert-box:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.4);}
+.alert-box.red{border-left-color:var(--red);}
+.alert-box.red::before{background:linear-gradient(90deg,transparent,rgba(232,23,58,0.3),transparent);}
+.alert-box.orange{border-left-color:var(--orange);}
+.alert-box.green{border-left-color:var(--green);}
+.alert-box.green::before{background:linear-gradient(90deg,transparent,rgba(76,175,80,0.3),transparent);}
+.alert-box b{color:#fff;font-weight:600;}
+
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:0.73rem;}
+th{background:rgba(0,0,0,0.3);color:#3a4560;font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1rem;text-align:left;border-bottom:1px solid var(--border);font-weight:500;}
+td{padding:0.85rem 1rem;border-bottom:1px solid rgba(255,255,255,0.03);color:#8892A8;}
+tr:hover td{background:rgba(0,217,255,0.02);color:#ccd3e0;}
+.badge{display:inline-block;padding:0.18rem 0.55rem;font-size:0.5rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.badge.blue{background:rgba(0,217,255,0.1);color:var(--blue);}
+.badge.red{background:rgba(232,23,58,0.1);color:var(--red);}
+.badge.green{background:rgba(76,175,80,0.1);color:var(--green);}
+.badge.orange{background:rgba(255,107,53,0.1);color:var(--orange);}
+
+.footer{font-size:0.48rem;color:#1a2030;letter-spacing:0.14em;text-transform:uppercase;text-align:center;padding:2rem 3rem;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo-wrap">
+    <div class="logo">boAt</div>
+    <div class="logo-sub">War Room &nbsp;·&nbsp; Intelligence System</div>
+  </div>
+  <div class="nav-label">Modules</div>
+  <div class="nav-item active" onclick="showPage('home',this)"><span class="nav-dot"></span>Command Center</div>
+  <div class="nav-item" onclick="showPage('rfm',this)"><span class="nav-dot"></span>Meet Your Tribe</div>
+  <div class="nav-item" onclick="showPage('attr',this)"><span class="nav-dot"></span>Which Channel Won?</div>
+  <div class="nav-item" onclick="showPage('clv',this)"><span class="nav-dot"></span>Customer Worth</div>
+  <div class="nav-item" onclick="showPage('sent',this)"><span class="nav-dot"></span>What Are They Saying?</div>
+  <div class="nav-item" onclick="showPage('mmm',this)"><span class="nav-dot"></span>Where's The Money Going?</div>
+  <div class="nav-item" onclick="showPage('fore',this)"><span class="nav-dot"></span>What's Next?</div>
+  <div class="nav-divider"></div>
+  <div class="sidebar-meta">
+    Brand &nbsp;·&nbsp; boAt Imagine Marketing<br>
+    Revenue &nbsp;·&nbsp; ₹3,100 Cr FY25<br>
+    Customers &nbsp;·&nbsp; 15M boAtheads<br>
+    Market Share &nbsp;·&nbsp; 26% Value<br>
+    Analyst &nbsp;·&nbsp; Bharanidhar S
+  </div>
+</div>
+
+<div class="main">
+
+<div class="page active" id="page-home">
+  <div class="hero hero-home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Live Intelligence</div>
+      <div class="hero-title">boAt War Room</div>
+      <div class="hero-sub">Marketing Intelligence System &nbsp;·&nbsp; FY25/26 &nbsp;·&nbsp; Built by Bharanidhar S</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-5" id="home-metrics"></div>
+    <hr>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Tribe Breakdown</h3><canvas id="chart-tribe" height="220"></canvas></div>
+      <div class="chart-card"><h3>Channel ROAS Performance</h3><canvas id="chart-roas" height="220"></canvas></div>
+    </div>
+    <div class="section-tag">Intelligence Alerts</div>
+    <div class="alerts" id="home-alerts"></div>
+  </div>
+</div>
+
+<div class="page" id="page-rfm">
+  <div class="hero hero-rfm">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>RFM Analysis</div>
+      <div class="hero-title">Meet Your Tribe</div>
+      <div class="hero-sub">Customer Segmentation &nbsp;·&nbsp; Who are boAt's boAtheads?</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-3" id="rfm-metrics"></div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Segments by Size</h3><canvas id="chart-rfm-seg" height="220"></canvas></div>
+      <div class="chart-card"><h3>Revenue by Segment</h3><canvas id="chart-rfm-rev" height="220"></canvas></div>
+    </div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Top Cities by Spend</h3><canvas id="chart-rfm-city" height="220"></canvas></div>
+      <div class="chart-card"><h3>Spend by Age Group</h3><canvas id="chart-rfm-age" height="220"></canvas></div>
+    </div>
+    <div class="section-tag">Full Segment Detail</div>
+    <div class="chart-card"><div class="table-wrap"><table id="rfm-table"></table></div></div>
+  </div>
+</div>
+
+<div class="page" id="page-attr">
+  <div class="hero hero-attr">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Campaign Attribution</div>
+      <div class="hero-title">Which Channel Won?</div>
+      <div class="hero-sub">Where is the money actually working?</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-4" id="attr-metrics"></div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Revenue Attribution</h3><canvas id="chart-attr-pie" height="220"></canvas></div>
+      <div class="chart-card"><h3>ROAS by Channel</h3><canvas id="chart-attr-roas" height="220"></canvas></div>
+    </div>
+    <div class="chart-card grid-1"><h3>Monthly Spend vs Revenue</h3><canvas id="chart-attr-monthly" height="110"></canvas></div>
+  </div>
+</div>
+
+<div class="page" id="page-clv">
+  <div class="hero hero-clv">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Lifetime Value</div>
+      <div class="hero-title">Customer Worth</div>
+      <div class="hero-sub">What is each boAthead really worth?</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-4" id="clv-metrics"></div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Customers by CLV Tier</h3><canvas id="chart-clv-tier" height="220"></canvas></div>
+      <div class="chart-card"><h3>CLV by City</h3><canvas id="chart-clv-city" height="220"></canvas></div>
+    </div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>CLV by Age Group</h3><canvas id="chart-clv-age" height="220"></canvas></div>
+      <div class="chart-card"><h3>CLV by Segment</h3><canvas id="chart-clv-seg" height="220"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-sent">
+  <div class="hero hero-sent">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Sentiment Analysis</div>
+      <div class="hero-title">What Are They Saying?</div>
+      <div class="hero-sub">The real voice of boAtheads &nbsp;·&nbsp; 500 reviews analyzed</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-4" id="sent-metrics"></div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Overall Sentiment</h3><canvas id="chart-sent-pie" height="220"></canvas></div>
+      <div class="chart-card"><h3>Sentiment by Category</h3><canvas id="chart-sent-cat" height="220"></canvas></div>
+    </div>
+    <div class="chart-card grid-1"><h3>Sentiment Trend Over Time</h3><canvas id="chart-sent-trend" height="110"></canvas></div>
+  </div>
+</div>
+
+<div class="page" id="page-mmm">
+  <div class="hero hero-mmm">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Marketing Mix Model</div>
+      <div class="hero-title">Where's The Money Going?</div>
+      <div class="hero-sub">Optimize every rupee of ₹389Cr spend</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-2" id="mmm-metrics"></div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Channel ROI Contribution</h3><canvas id="chart-mmm-roi" height="220"></canvas></div>
+      <div class="chart-card"><h3>Current vs Optimal Budget</h3><canvas id="chart-mmm-alloc" height="220"></canvas></div>
+    </div>
+    <div class="chart-card grid-1"><h3>Budget Scenario Analysis</h3><canvas id="chart-mmm-scenario" height="110"></canvas></div>
+    <div class="section-tag">Budget Reallocation Plan</div>
+    <div class="chart-card"><div class="table-wrap"><table id="mmm-table"></table></div></div>
+  </div>
+</div>
+
+<div class="page" id="page-fore">
+  <div class="hero hero-fore">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Revenue Forecasting</div>
+      <div class="hero-title">What's Next?</div>
+      <div class="hero-sub">The road ahead for boAt &nbsp;·&nbsp; 6 Month Projection</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="metrics metrics-4" id="fore-metrics"></div>
+    <div class="chart-card grid-1"><h3>Revenue Forecast — Next 6 Months</h3><canvas id="chart-fore-main" height="130"></canvas></div>
+    <div class="grid-2">
+      <div class="chart-card"><h3>Retention Impact on Revenue</h3><canvas id="chart-fore-retention" height="220"></canvas></div>
+      <div class="chart-card"><h3>Channel Revenue Mix Shift</h3><canvas id="chart-fore-mix" height="220"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">boAt War Room &nbsp;·&nbsp; Marketing Intelligence System 2026 &nbsp;·&nbsp; Data modeled from public filings &nbsp;·&nbsp; Built by Bharanidhar S</div>
+</div>
+
+<script>
+const DATA={
+  "rfm": {
+    "total_customers": 1000,
+    "avg_order_value": 6432.7,
+    "retention_rate": 30.8,
+    "segments": [
+      {
+        "rfm_segment": "\u26a0\ufe0f At Risk",
+        "count": 400,
+        "avg_recency": 277.67,
+        "avg_frequency": 1.06,
+        "avg_monetary": 3074.36,
+        "total_revenue": 1229743,
+        "revenue_pct": 19.12
+      },
+      {
+        "rfm_segment": "\u274c Lost",
+        "count": 8,
+        "avg_recency": 499.12,
+        "avg_frequency": 1.0,
+        "avg_monetary": 1537.38,
+        "total_revenue": 12299,
+        "revenue_pct": 0.19
+      },
+      {
+        "rfm_segment": "\ud83c\udfc6 Champions",
+        "count": 146,
+        "avg_recency": 187.97,
+        "avg_frequency": 5.87,
+        "avg_monetary": 16865.34,
+        "total_revenue": 2462340,
+        "revenue_pct": 38.28
+      },
+      {
+        "rfm_segment": "\ud83d\udc9a Loyal Customers",
+        "count": 253,
+        "avg_recency": 285.69,
+        "avg_frequency": 3.08,
+        "avg_monetary": 9028.91,
+        "total_revenue": 2284313,
+        "revenue_pct": 35.51
+      },
+      {
+        "rfm_segment": "\ud83d\ude34 Hibernating",
+        "count": 193,
+        "avg_recency": 415.02,
+        "avg_frequency": 1.0,
+        "avg_monetary": 2300.53,
+        "total_revenue": 444002,
+        "revenue_pct": 6.9
+      }
+    ],
+    "cities": [
+      {
+        "city": "Delhi",
+        "customers": 155,
+        "avg_monetary": 7521.52,
+        "avg_rfm_score": 9.24
+      },
+      {
+        "city": "Ahmedabad",
+        "customers": 130,
+        "avg_monetary": 6952.09,
+        "avg_rfm_score": 9.25
+      },
+      {
+        "city": "Mumbai",
+        "customers": 115,
+        "avg_monetary": 6817.58,
+        "avg_rfm_score": 9.15
+      },
+      {
+        "city": "Kolkata",
+        "customers": 140,
+        "avg_monetary": 6483.69,
+        "avg_rfm_score": 9.06
+      },
+      {
+        "city": "Hyderabad",
+        "customers": 118,
+        "avg_monetary": 6479.83,
+        "avg_rfm_score": 8.92
+      },
+      {
+        "city": "Chennai",
+        "customers": 117,
+        "avg_monetary": 5667.56,
+        "avg_rfm_score": 8.69
+      }
+    ],
+    "age_groups": [
+      {
+        "age_group": "18-24",
+        "customers": 346,
+        "avg_monetary": 6253.37,
+        "avg_frequency": 2.23
+      },
+      {
+        "age_group": "25-30",
+        "customers": 303,
+        "avg_monetary": 6602.05,
+        "avg_frequency": 2.33
+      },
+      {
+        "age_group": "31-35",
+        "customers": 202,
+        "avg_monetary": 6117.67,
+        "avg_frequency": 2.13
+      },
+      {
+        "age_group": "36-45",
+        "customers": 149,
+        "avg_monetary": 6931.82,
+        "avg_frequency": 2.37
+      }
+    ]
+  },
+  "attribution": {
+    "overall_roas": 211.0,
+    "best_channel": "Email",
+    "worst_channel": "YouTube Ads",
+    "channels": [
+      {
+        "channel": "Affiliate",
+        "total_conversions": 41417083,
+        "total_revenue": 95836605950,
+        "total_spend": 311199999.96,
+        "revenue_pct": 7.3,
+        "roas": 307.96,
+        "cac": 7.51,
+        "efficiency_score": 43.44
+      },
+      {
+        "channel": "Email",
+        "total_conversions": 125841575,
+        "total_revenue": 318867082251,
+        "total_spend": 435680000.04,
+        "revenue_pct": 24.28,
+        "roas": 731.88,
+        "cac": 3.46,
+        "efficiency_score": 96.56
+      },
+      {
+        "channel": "Google Search",
+        "total_conversions": 117272447,
+        "total_revenue": 287211470730,
+        "total_spend": 1369280000.04,
+        "revenue_pct": 21.87,
+        "roas": 209.75,
+        "cac": 11.68,
+        "efficiency_score": 50.67
+      },
+      {
+        "channel": "Influencer",
+        "total_conversions": 73098422,
+        "total_revenue": 192645710029,
+        "total_spend": 1244799999.96,
+        "revenue_pct": 14.67,
+        "roas": 154.76,
+        "cac": 17.03,
+        "efficiency_score": 31.06
+      },
+      {
+        "channel": "Instagram Ads",
+        "total_conversions": 113651407,
+        "total_revenue": 286916658567,
+        "total_spend": 1742720000.04,
+        "revenue_pct": 21.85,
+        "roas": 164.64,
+        "cac": 15.33,
+        "efficiency_score": 43.1
+      },
+      {
+        "channel": "YouTube Ads",
+        "total_conversions": 55707772,
+        "total_revenue": 131765022452,
+        "total_spend": 1120320000.0,
+        "revenue_pct": 10.03,
+        "roas": 117.61,
+        "cac": 20.11,
+        "efficiency_score": 21.32
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2024-01",
+        "total_spend": 648333333.34,
+        "total_revenue": 139738878378,
+        "total_conversions": 57332003,
+        "roas": 215.54,
+        "cac": 11.31
+      },
+      {
+        "month": "2024-03",
+        "total_spend": 648333333.34,
+        "total_revenue": 131287734456,
+        "total_conversions": 57452872,
+        "roas": 202.5,
+        "cac": 11.28
+      },
+      {
+        "month": "2024-04",
+        "total_spend": 324166666.67,
+        "total_revenue": 59960904262,
+        "total_conversions": 23904017,
+        "roas": 184.97,
+        "cac": 13.56
+      },
+      {
+        "month": "2024-05",
+        "total_spend": 324166666.67,
+        "total_revenue": 89686951276,
+        "total_conversions": 32032248,
+        "roas": 276.67,
+        "cac": 10.12
+      },
+      {
+        "month": "2024-06",
+        "total_spend": 324166666.67,
+        "total_revenue": 67438993074,
+        "total_conversions": 29958556,
+        "roas": 208.04,
+        "cac": 10.82
+      },
+      {
+        "month": "2024-07",
+        "total_spend": 324166666.67,
+        "total_revenue": 71248251584,
+        "total_conversions": 28319373,
+        "roas": 219.79,
+        "cac": 11.45
+      },
+      {
+        "month": "2024-08",
+        "total_spend": 324166666.67,
+        "total_revenue": 56406930455,
+        "total_conversions": 22873779,
+        "roas": 174.01,
+        "cac": 14.17
+      },
+      {
+        "month": "2024-09",
+        "total_spend": 324166666.67,
+        "total_revenue": 73400135406,
+        "total_conversions": 27939997,
+        "roas": 226.43,
+        "cac": 11.6
+      },
+      {
+        "month": "2024-10",
+        "total_spend": 453833333.33,
+        "total_revenue": 105506346562,
+        "total_conversions": 38545137,
+        "roas": 232.48,
+        "cac": 11.77
+      },
+      {
+        "month": "2024-11",
+        "total_spend": 453833333.33,
+        "total_revenue": 85513761718,
+        "total_conversions": 30889708,
+        "roas": 188.43,
+        "cac": 14.69
+      },
+      {
+        "month": "2024-12",
+        "total_spend": 453833333.33,
+        "total_revenue": 78777302731,
+        "total_conversions": 32368494,
+        "roas": 173.58,
+        "cac": 14.02
+      },
+      {
+        "month": "2025-01",
+        "total_spend": 324166666.67,
+        "total_revenue": 70403102812,
+        "total_conversions": 29834228,
+        "roas": 217.18,
+        "cac": 10.87
+      },
+      {
+        "month": "2025-02",
+        "total_spend": 324166666.67,
+        "total_revenue": 70281146211,
+        "total_conversions": 25480058,
+        "roas": 216.81,
+        "cac": 12.72
+      },
+      {
+        "month": "2025-03",
+        "total_spend": 324166666.67,
+        "total_revenue": 64824959837,
+        "total_conversions": 26812061,
+        "roas": 199.97,
+        "cac": 12.09
+      },
+      {
+        "month": "2025-04",
+        "total_spend": 324166666.67,
+        "total_revenue": 73912400625,
+        "total_conversions": 32914979,
+        "roas": 228.01,
+        "cac": 9.85
+      },
+      {
+        "month": "2025-05",
+        "total_spend": 324166666.67,
+        "total_revenue": 74854750592,
+        "total_conversions": 30331196,
+        "roas": 230.91,
+        "cac": 10.69
+      }
+    ]
+  },
+  "clv": {
+    "avg_clv": 1726.91,
+    "retained_clv": 5318.03,
+    "lost_clv": 128.55,
+    "clv_gap": 5189.48,
+    "tiers": [
+      {
+        "clv_tier": "\ud83e\udd47 Gold",
+        "count": 44,
+        "avg_clv_1yr": 6919.68,
+        "avg_clv_3yr": 8884.04,
+        "total_clv_3yr": 390897.72,
+        "portfolio_pct": 22.64
+      },
+      {
+        "clv_tier": "\ud83e\udd48 Silver",
+        "count": 208,
+        "avg_clv_1yr": 4213.44,
+        "avg_clv_3yr": 5409.55,
+        "total_clv_3yr": 1125187.17,
+        "portfolio_pct": 65.16
+      },
+      {
+        "clv_tier": "\ud83e\udd49 Bronze",
+        "count": 748,
+        "avg_clv_1yr": 880.87,
+        "avg_clv_3yr": 281.85,
+        "total_clv_3yr": 210821.69,
+        "portfolio_pct": 12.21
+      }
+    ],
+    "cities": [
+      {
+        "city": "Delhi",
+        "avg_clv_3yr": 2141.44,
+        "total_clv": 331923.91,
+        "count": 155
+      },
+      {
+        "city": "Ahmedabad",
+        "avg_clv_3yr": 1978.49,
+        "total_clv": 257204.25,
+        "count": 130
+      },
+      {
+        "city": "Mumbai",
+        "avg_clv_3yr": 1905.75,
+        "total_clv": 219160.82,
+        "count": 115
+      },
+      {
+        "city": "Hyderabad",
+        "avg_clv_3yr": 1805.77,
+        "total_clv": 213081.14,
+        "count": 118
+      },
+      {
+        "city": "Kolkata",
+        "avg_clv_3yr": 1720.85,
+        "total_clv": 240919.09,
+        "count": 140
+      },
+      {
+        "city": "Pune",
+        "avg_clv_3yr": 1423.26,
+        "total_clv": 155135.77,
+        "count": 109
+      }
+    ],
+    "age_groups": [
+      {
+        "age_group": "36-45",
+        "avg_clv_3yr": 1903.59,
+        "avg_aov": 2986.03,
+        "count": 149
+      },
+      {
+        "age_group": "25-30",
+        "avg_clv_3yr": 1810.53,
+        "avg_aov": 2819.38,
+        "count": 303
+      },
+      {
+        "age_group": "18-24",
+        "avg_clv_3yr": 1680.7,
+        "avg_aov": 2762.84,
+        "count": 346
+      },
+      {
+        "age_group": "31-35",
+        "avg_clv_3yr": 1550.31,
+        "avg_aov": 2950.53,
+        "count": 202
+      }
+    ]
+  },
+  "sentiment": {
+    "total_reviews": 500,
+    "avg_rating": 3.56,
+    "nps_proxy": 42.0,
+    "accuracy": 70.4,
+    "breakdown": [
+      {
+        "sentiment": "positive",
+        "count": 294,
+        "percentage": 58.8
+      },
+      {
+        "sentiment": "negative",
+        "count": 125,
+        "percentage": 25.0
+      },
+      {
+        "sentiment": "neutral",
+        "count": 81,
+        "percentage": 16.2
+      }
+    ],
+    "categories": [
+      {
+        "category": "Gaming",
+        "avg_compound": 0.26,
+        "avg_rating": 3.72,
+        "total_reviews": 60,
+        "positive_count": 41,
+        "negative_count": 11,
+        "sentiment_score": 26.0
+      },
+      {
+        "category": "Headphone",
+        "avg_compound": 0.29,
+        "avg_rating": 3.63,
+        "total_reviews": 101,
+        "positive_count": 60,
+        "negative_count": 25,
+        "sentiment_score": 29.0
+      },
+      {
+        "category": "Smartwatch",
+        "avg_compound": 0.26,
+        "avg_rating": 3.43,
+        "total_reviews": 95,
+        "positive_count": 56,
+        "negative_count": 25,
+        "sentiment_score": 26.0
+      },
+      {
+        "category": "Speaker",
+        "avg_compound": 0.26,
+        "avg_rating": 3.52,
+        "total_reviews": 95,
+        "positive_count": 56,
+        "negative_count": 24,
+        "sentiment_score": 26.0
+      },
+      {
+        "category": "TWS",
+        "avg_compound": 0.23,
+        "avg_rating": 3.71,
+        "total_reviews": 93,
+        "positive_count": 51,
+        "negative_count": 23,
+        "sentiment_score": 23.0
+      },
+      {
+        "category": "TWS Premium",
+        "avg_compound": 0.15,
+        "avg_rating": 3.32,
+        "total_reviews": 56,
+        "positive_count": 30,
+        "negative_count": 17,
+        "sentiment_score": 15.0
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2024-01",
+        "avg_compound": 0.389,
+        "avg_rating": 3.865,
+        "total_reviews": 37
+      },
+      {
+        "month": "2024-02",
+        "avg_compound": 0.172,
+        "avg_rating": 3.432,
+        "total_reviews": 37
+      },
+      {
+        "month": "2024-03",
+        "avg_compound": 0.448,
+        "avg_rating": 3.704,
+        "total_reviews": 27
+      },
+      {
+        "month": "2024-04",
+        "avg_compound": 0.138,
+        "avg_rating": 3.4,
+        "total_reviews": 30
+      },
+      {
+        "month": "2024-05",
+        "avg_compound": 0.364,
+        "avg_rating": 3.743,
+        "total_reviews": 35
+      },
+      {
+        "month": "2024-06",
+        "avg_compound": 0.238,
+        "avg_rating": 3.576,
+        "total_reviews": 33
+      },
+      {
+        "month": "2024-07",
+        "avg_compound": 0.016,
+        "avg_rating": 3.407,
+        "total_reviews": 27
+      },
+      {
+        "month": "2024-08",
+        "avg_compound": 0.3,
+        "avg_rating": 3.286,
+        "total_reviews": 21
+      },
+      {
+        "month": "2024-09",
+        "avg_compound": 0.247,
+        "avg_rating": 3.714,
+        "total_reviews": 28
+      },
+      {
+        "month": "2024-10",
+        "avg_compound": 0.303,
+        "avg_rating": 3.536,
+        "total_reviews": 28
+      },
+      {
+        "month": "2024-11",
+        "avg_compound": 0.182,
+        "avg_rating": 3.63,
+        "total_reviews": 27
+      },
+      {
+        "month": "2024-12",
+        "avg_compound": 0.274,
+        "avg_rating": 3.69,
+        "total_reviews": 29
+      },
+      {
+        "month": "2025-01",
+        "avg_compound": 0.304,
+        "avg_rating": 3.438,
+        "total_reviews": 32
+      },
+      {
+        "month": "2025-02",
+        "avg_compound": 0.198,
+        "avg_rating": 3.652,
+        "total_reviews": 23
+      },
+      {
+        "month": "2025-03",
+        "avg_compound": 0.093,
+        "avg_rating": 3.609,
+        "total_reviews": 23
+      },
+      {
+        "month": "2025-04",
+        "avg_compound": 0.445,
+        "avg_rating": 4.136,
+        "total_reviews": 22
+      },
+      {
+        "month": "2025-05",
+        "avg_compound": 0.063,
+        "avg_rating": 2.903,
+        "total_reviews": 31
+      },
+      {
+        "month": "2025-06",
+        "avg_compound": 0.309,
+        "avg_rating": 3.3,
+        "total_reviews": 10
+      }
+    ]
+  },
+  "mmm": {
+    "model_r2": 0.9439,
+    "monthly_budget": 334810582,
+    "channels": [
+      {
+        "channel": "Influencer",
+        "coefficient": 15902045.261597127,
+        "p_value": 1.0462051587541548e-10,
+        "roi_contribution": 1.01
+      },
+      {
+        "channel": "Affiliate",
+        "coefficient": 13081266.945241306,
+        "p_value": 1.0462158508649079e-10,
+        "roi_contribution": 0.83
+      },
+      {
+        "channel": "YouTube Ads",
+        "coefficient": 3384993.211061555,
+        "p_value": 1.0458940151900757e-10,
+        "roi_contribution": 0.21
+      },
+      {
+        "channel": "Instagram Ads",
+        "coefficient": -6875717.171418183,
+        "p_value": 1.0459727838224181e-10,
+        "roi_contribution": -0.44
+      },
+      {
+        "channel": "Google Search",
+        "coefficient": -8003844.583481916,
+        "p_value": 1.0463388720922553e-10,
+        "roi_contribution": -0.51
+      },
+      {
+        "channel": "Email",
+        "coefficient": -10824633.804871058,
+        "p_value": 1.0462579946236247e-10,
+        "roi_contribution": -0.69
+      }
+    ],
+    "allocation": [
+      {
+        "channel": "Instagram Ads",
+        "current_pct": 28.0,
+        "optimal_pct": 5.0,
+        "current_budget": 93746963,
+        "optimal_budget": 16740529,
+        "budget_delta": -77006434,
+        "action": "Decrease"
+      },
+      {
+        "channel": "Google Search",
+        "current_pct": 22.0,
+        "optimal_pct": 5.0,
+        "current_budget": 73658328,
+        "optimal_budget": 16740529,
+        "budget_delta": -56917799,
+        "action": "Decrease"
+      },
+      {
+        "channel": "YouTube Ads",
+        "current_pct": 18.0,
+        "optimal_pct": 10.46,
+        "current_budget": 60265905,
+        "optimal_budget": 35021187,
+        "budget_delta": -25244718,
+        "action": "Decrease"
+      },
+      {
+        "channel": "Influencer",
+        "current_pct": 20.0,
+        "optimal_pct": 49.13,
+        "current_budget": 66962116,
+        "optimal_budget": 164492439,
+        "budget_delta": 97530323,
+        "action": "Increase"
+      },
+      {
+        "channel": "Email",
+        "current_pct": 7.0,
+        "optimal_pct": 5.0,
+        "current_budget": 23436741,
+        "optimal_budget": 16740529,
+        "budget_delta": -6696212,
+        "action": "Decrease"
+      },
+      {
+        "channel": "Affiliate",
+        "current_pct": 5.0,
+        "optimal_pct": 40.41,
+        "current_budget": 16740529,
+        "optimal_budget": 135296956,
+        "budget_delta": 118556427,
+        "action": "Increase"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "Budget Cut 20%",
+        "budget": 267848466,
+        "predicted_revenue": 2411113598,
+        "predicted_roas": 9.0
+      },
+      {
+        "scenario": "Current Budget",
+        "budget": 334810582,
+        "predicted_revenue": 2427364979,
+        "predicted_roas": 7.25
+      },
+      {
+        "scenario": "Budget Increase 20%",
+        "budget": 401772699,
+        "predicted_revenue": 2443616359,
+        "predicted_roas": 6.08
+      },
+      {
+        "scenario": "Budget Increase 50%",
+        "budget": 502215874,
+        "predicted_revenue": 2467993429,
+        "predicted_roas": 4.91
+      }
+    ]
+  },
+  "forecast": {
+    "avg_monthly_growth": 2.28,
+    "festive_lift": 1.63,
+    "qoq_growth": -2.96,
+    "total_forecast_6m": 16176883045,
+    "historical": [
+      {
+        "month": "2024-01",
+        "revenue": 2380964707,
+        "marketing_spend": 265413577,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-01",
+        "revenue": 2688084339,
+        "marketing_spend": 330921491,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-03",
+        "revenue": 2580182533,
+        "marketing_spend": 328936939,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-03",
+        "revenue": 2239101323,
+        "marketing_spend": 301554059,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-04",
+        "revenue": 2334262701,
+        "marketing_spend": 260338974,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-05",
+        "revenue": 2253327237,
+        "marketing_spend": 251578745,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-06",
+        "revenue": 2257237907,
+        "marketing_spend": 311333297,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-07",
+        "revenue": 2434389303,
+        "marketing_spend": 319037697,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-08",
+        "revenue": 2485541421,
+        "marketing_spend": 284341407,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-09",
+        "revenue": 2521106983,
+        "marketing_spend": 321767427,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-10",
+        "revenue": 4110477194,
+        "marketing_spend": 566597516,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-11",
+        "revenue": 3945653652,
+        "marketing_spend": 487441082,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-12",
+        "revenue": 3800926245,
+        "marketing_spend": 468314433,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-01",
+        "revenue": 2307288043,
+        "marketing_spend": 309998243,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-02",
+        "revenue": 2501490270,
+        "marketing_spend": 282195399,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-03",
+        "revenue": 2250811855,
+        "marketing_spend": 287812239,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-04",
+        "revenue": 2525788475,
+        "marketing_spend": 315699641,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-05",
+        "revenue": 2628807971,
+        "marketing_spend": 333308317,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      }
+    ],
+    "forecast": [
+      {
+        "month": "2025-06",
+        "predicted_revenue": 2552980253,
+        "lower_bound": 2348741832,
+        "upper_bound": 2757218673,
+        "is_forecast": true,
+        "predicted_spend": 372460649,
+        "predicted_roas": 6.85
+      },
+      {
+        "month": "2025-07",
+        "predicted_revenue": 2264691758,
+        "lower_bound": 2083516417,
+        "upper_bound": 2445867098,
+        "is_forecast": true,
+        "predicted_spend": 311738876,
+        "predicted_roas": 7.26
+      },
+      {
+        "month": "2025-08",
+        "predicted_revenue": 2368330816,
+        "lower_bound": 2178864351,
+        "upper_bound": 2557797282,
+        "is_forecast": true,
+        "predicted_spend": 291095457,
+        "predicted_roas": 8.14
+      },
+      {
+        "month": "2025-09",
+        "predicted_revenue": 2407811611,
+        "lower_bound": 2215186682,
+        "upper_bound": 2600436540,
+        "is_forecast": true,
+        "predicted_spend": 345495144,
+        "predicted_roas": 6.97
+      },
+      {
+        "month": "2025-10",
+        "predicted_revenue": 3243895743,
+        "lower_bound": 2984384083,
+        "upper_bound": 3503407402,
+        "is_forecast": true,
+        "predicted_spend": 456038486,
+        "predicted_roas": 7.11
+      },
+      {
+        "month": "2025-11",
+        "predicted_revenue": 3339172864,
+        "lower_bound": 3072039035,
+        "upper_bound": 3606306693,
+        "is_forecast": true,
+        "predicted_spend": 431217762,
+        "predicted_roas": 7.74
+      }
+    ],
+    "retention_scenarios": [
+      {
+        "retention_rate": "30%",
+        "retained_customers": 4500000,
+        "estimated_revenue_impact": -2918671500
+      },
+      {
+        "retention_rate": "35%",
+        "retained_customers": 5250000,
+        "estimated_revenue_impact": -2155116750
+      },
+      {
+        "retention_rate": "40%",
+        "retained_customers": 6000000,
+        "estimated_revenue_impact": -1391562000
+      },
+      {
+        "retention_rate": "45%",
+        "retained_customers": 6750000,
+        "estimated_revenue_impact": -628007250
+      },
+      {
+        "retention_rate": "50%",
+        "retained_customers": 7500000,
+        "estimated_revenue_impact": 135547500
+      }
+    ],
+    "channel_mix": [
+      {
+        "channel": "Online (Amazon/Flipkart)",
+        "current_pct": 55.6,
+        "projected_pct": 50.0,
+        "trend": "Declining"
+      },
+      {
+        "channel": "D2C Website",
+        "current_pct": 15.0,
+        "projected_pct": 20.0,
+        "trend": "Growing"
+      },
+      {
+        "channel": "Offline Retail",
+        "current_pct": 24.4,
+        "projected_pct": 22.0,
+        "trend": "Stable"
+      },
+      {
+        "channel": "Quick Commerce",
+        "current_pct": 5.0,
+        "projected_pct": 8.0,
+        "trend": "Emerging"
+      }
+    ]
+  }
+};
+const BLUE='#00D9FF',RED='#E8173A',ORANGE='#FF6B35',GREEN='#4CAF50',GOLD='#FFD700',BLUE2='#1E90FF',PURPLE='#8B2BE2';
+const COLORS=[BLUE,BLUE2,ORANGE,RED,GREEN,GOLD,PURPLE];
+
+const TT={backgroundColor:'#080A0E',titleColor:'#fff',bodyColor:'#8B92A8',borderColor:'rgba(0,217,255,0.12)',borderWidth:1,padding:12,cornerRadius:4};
+const GRID={color:'rgba(255,255,255,0.035)'};
+const TICKS={color:'#3a4560',font:{family:'Poppins',size:10}};
+const BASE={responsive:true,plugins:{legend:{labels:{color:'#8B92A8',font:{family:'Poppins',size:11},padding:14,boxWidth:8,boxHeight:8}},tooltip:TT},scales:{x:{ticks:TICKS,grid:GRID,border:{color:'transparent'}},y:{ticks:TICKS,grid:GRID,border:{color:'transparent'}}}};
+const NOLEG={...BASE,plugins:{...BASE.plugins,legend:{display:false}}};
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderPage(id);
+}
+
+function metric(label,value,delta,dc=''){
+  return `<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value">${value}</div>${delta?`<div class="metric-delta ${dc}">${delta}</div>`:''}</div>`;
+}
+
+function bar(id,labels,data,colors,h=false){
+  const ctx=document.getElementById(id);if(!ctx)return;if(ctx._c)ctx._c.destroy();
+  const bg=Array.isArray(colors)?colors:labels.map(()=>colors);
+  ctx._c=new Chart(ctx,{type:'bar',data:{labels,datasets:[{data,backgroundColor:bg,borderRadius:4,borderSkipped:false}]},options:{...NOLEG,indexAxis:h?'y':'x'}});
+}
+
+function multiBar(id,labels,datasets){
+  const ctx=document.getElementById(id);if(!ctx)return;if(ctx._c)ctx._c.destroy();
+  ctx._c=new Chart(ctx,{type:'bar',data:{labels,datasets:datasets.map(d=>({...d,borderRadius:4,borderSkipped:false}))},options:BASE});
+}
+
+function donut(id,labels,data,colors=COLORS){
+  const ctx=document.getElementById(id);if(!ctx)return;if(ctx._c)ctx._c.destroy();
+  ctx._c=new Chart(ctx,{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderWidth:0,hoverOffset:8}]},options:{responsive:true,cutout:'60%',plugins:{legend:{position:'right',labels:{color:'#8B92A8',font:{family:'Poppins',size:11},padding:14,boxWidth:8}},tooltip:TT}}});
+}
+
+function line(id,labels,datasets){
+  const ctx=document.getElementById(id);if(!ctx)return;if(ctx._c)ctx._c.destroy();
+  ctx._c=new Chart(ctx,{type:'line',data:{labels,datasets},options:{...BASE,elements:{point:{radius:3,hoverRadius:5},line:{tension:0.35}}}});
+}
+
+const rendered={};
+function renderPage(id){
+  if(rendered[id])return;rendered[id]=true;
+
+  if(id==='home'){
+    document.getElementById('home-metrics').innerHTML=
+      metric('Revenue FY25','₹3,100 Cr','+18% YoY')+
+      metric('Marketing Spend','₹389 Cr','12.68% of revenue')+
+      metric('Retention Rate',DATA.rfm.retention_rate+'%','⚠ 70% of customers lost','warn')+
+      metric('NPS Proxy',DATA.sentiment.nps_proxy,'Out of 100')+
+      metric('Avg CLV 3yr','₹'+Math.round(DATA.clv.avg_clv).toLocaleString('en-IN'),'Per boAthead');
+    const segs=DATA.rfm.segments;
+    donut('chart-tribe',segs.map(s=>s.rfm_segment),segs.map(s=>s.count));
+    const ch=[...DATA.attribution.channels].sort((a,b)=>a.roas-b.roas);
+    bar('chart-roas',ch.map(c=>c.channel),ch.map(c=>Math.round(c.roas)),ch.map(c=>c.roas>500?BLUE:c.roas>200?BLUE2:c.roas>150?ORANGE:RED),true);
+    const eg=DATA.attribution.channels.find(c=>c.channel==='Email');
+    document.getElementById('home-alerts').innerHTML=`
+      <div class="alert-box red">🚨 <b>Retention Crisis</b> — Only ${DATA.rfm.retention_rate}% of boAtheads return. Industry benchmark is 60-70%. Fixing retention to 50% unlocks ₹135Cr additional revenue annually.</div>
+      <div class="alert-box green">✅ <b>CLV Opportunity</b> — Retained boAtheads have ₹${Math.round(DATA.clv.clv_gap).toLocaleString('en-IN')} higher 3-year CLV. Every customer saved is direct revenue.</div>
+      <div class="alert-box red">💸 <b>Budget Bleed</b> — Email delivers ${eg?Math.round(eg.roas):731}x ROAS but gets only 7% of budget. Most underfunded channel.</div>
+      <div class="alert-box green">📈 <b>Influencer Edge</b> — MMM model (R²=${DATA.mmm.model_r2}) confirms Influencer ROI is highest. Current 20% vs optimal 49%.</div>
+      <div class="alert-box orange">⚠ <b>Premium Dissatisfaction</b> — TWS Premium scores lowest sentiment. Highest margin, most unhappy customers.</div>
+      <div class="alert-box" style="border-left-color:var(--blue);">🛒 <b>Quick Commerce Rising</b> — Q-Commerce projected to grow from 5% to 8% revenue mix. Act now.</div>`;
+  }
+
+  if(id==='rfm'){
+    const d=DATA.rfm;
+    document.getElementById('rfm-metrics').innerHTML=
+      metric('Total boAtheads',d.total_customers.toLocaleString('en-IN'))+
+      metric('Avg Order Value','₹'+Math.round(d.avg_order_value).toLocaleString('en-IN'))+
+      metric('Retention Rate',d.retention_rate+'%','⚠ Industry avg 60%+','warn');
+    const segs=d.segments;
+    bar('chart-rfm-seg',segs.map(s=>s.rfm_segment),segs.map(s=>s.count),COLORS.slice(0,segs.length));
+    donut('chart-rfm-rev',segs.map(s=>s.rfm_segment),segs.map(s=>s.total_revenue));
+    bar('chart-rfm-city',d.cities.map(c=>c.city),d.cities.map(c=>Math.round(c.avg_monetary)),d.cities.map(()=>BLUE));
+    bar('chart-rfm-age',d.age_groups.map(a=>a.age_group),d.age_groups.map(a=>Math.round(a.avg_monetary)),d.age_groups.map(()=>BLUE2));
+    document.getElementById('rfm-table').innerHTML='<tr><th>Segment</th><th>Count</th><th>Avg Monetary</th><th>Total Revenue</th><th>Revenue %</th></tr>'+
+      segs.map(s=>`<tr><td>${s.rfm_segment}</td><td>${s.count}</td><td>₹${Math.round(s.avg_monetary).toLocaleString('en-IN')}</td><td>₹${Math.round(s.total_revenue).toLocaleString('en-IN')}</td><td><span class="badge blue">${s.revenue_pct}%</span></td></tr>`).join('');
+  }
+
+  if(id==='attr'){
+    const d=DATA.attribution;
+    document.getElementById('attr-metrics').innerHTML=
+      metric('Overall ROAS',d.overall_roas+'x')+
+      metric('Total Channels',d.channels.length)+
+      metric('Best Channel',d.best_channel,'Highest efficiency')+
+      metric('Worst Channel',d.worst_channel,'Lowest efficiency','bad');
+    donut('chart-attr-pie',d.channels.map(c=>c.channel),d.channels.map(c=>Math.round(c.revenue_pct||0)));
+    const s=[...d.channels].sort((a,b)=>a.roas-b.roas);
+    bar('chart-attr-roas',s.map(c=>c.channel),s.map(c=>Math.round(c.roas)),s.map(c=>c.roas>500?BLUE:c.roas>200?BLUE2:c.roas>150?ORANGE:RED),true);
+    line('chart-attr-monthly',d.monthly.map(m=>m.month),[
+      {label:'Spend',data:d.monthly.map(m=>m.total_spend),borderColor:RED,backgroundColor:'rgba(232,23,58,0.07)',fill:true},
+      {label:'Revenue',data:d.monthly.map(m=>m.total_revenue),borderColor:BLUE,backgroundColor:'rgba(0,217,255,0.07)',fill:true}]);
+  }
+
+  if(id==='clv'){
+    const d=DATA.clv;
+    document.getElementById('clv-metrics').innerHTML=
+      metric('Avg CLV 3yr','₹'+Math.round(d.avg_clv).toLocaleString('en-IN'))+
+      metric('Retained CLV','₹'+Math.round(d.retained_clv).toLocaleString('en-IN'),'Retained customers')+
+      metric('Lost CLV','₹'+Math.round(d.lost_clv).toLocaleString('en-IN'),'Lost customers','bad')+
+      metric('CLV Gap','₹'+Math.round(d.clv_gap).toLocaleString('en-IN'),'Retained vs Lost');
+    bar('chart-clv-tier',d.tiers.map(t=>t.clv_tier),d.tiers.map(t=>t.count),[ORANGE,BLUE2,BLUE].slice(0,d.tiers.length));
+    bar('chart-clv-city',d.cities.map(c=>c.city),d.cities.map(c=>Math.round(c.avg_clv_3yr)),d.cities.map(()=>BLUE));
+    bar('chart-clv-age',d.age_groups.map(a=>a.age_group),d.age_groups.map(a=>Math.round(a.avg_clv_3yr)),d.age_groups.map(()=>BLUE2));
+    bar('chart-clv-seg',d.age_groups.map(a=>a.age_group),d.age_groups.map(a=>Math.round(a.avg_aov)),d.age_groups.map(()=>ORANGE));
+  }
+
+  if(id==='sent'){
+    const d=DATA.sentiment;
+    document.getElementById('sent-metrics').innerHTML=
+      metric('Total Reviews',d.total_reviews)+
+      metric('Avg Rating',d.avg_rating+' / 5')+
+      metric('NPS Proxy',d.nps_proxy)+
+      metric('Model Accuracy',d.accuracy+'%');
+    const sc={'positive':BLUE,'negative':RED,'neutral':ORANGE};
+    donut('chart-sent-pie',d.breakdown.map(b=>b.sentiment),d.breakdown.map(b=>b.count),d.breakdown.map(b=>sc[b.sentiment]||BLUE));
+    const cats=[...d.categories].sort((a,b)=>a.sentiment_score-b.sentiment_score);
+    bar('chart-sent-cat',cats.map(c=>c.category),cats.map(c=>c.sentiment_score),cats.map(c=>c.sentiment_score>25?BLUE:c.sentiment_score>20?ORANGE:RED),true);
+    line('chart-sent-trend',d.monthly.map(m=>m.month),[{label:'Sentiment Score',data:d.monthly.map(m=>m.avg_compound),borderColor:BLUE,backgroundColor:'rgba(0,217,255,0.06)',fill:true,tension:0.4}]);
+  }
+
+  if(id==='mmm'){
+    const d=DATA.mmm;
+    document.getElementById('mmm-metrics').innerHTML=
+      metric('Model Accuracy R²',d.model_r2)+
+      metric('Monthly Budget','₹'+(d.monthly_budget/1e7).toFixed(1)+' Cr');
+    const ch=[...d.channels].sort((a,b)=>a.roi_contribution-b.roi_contribution);
+    bar('chart-mmm-roi',ch.map(c=>c.channel),ch.map(c=>c.roi_contribution),ch.map(c=>c.roi_contribution>0?BLUE:RED),true);
+    multiBar('chart-mmm-alloc',d.allocation.map(a=>a.channel),[
+      {label:'Current %',data:d.allocation.map(a=>a.current_pct),backgroundColor:'rgba(255,255,255,0.06)'},
+      {label:'Optimal %',data:d.allocation.map(a=>a.optimal_pct),backgroundColor:BLUE}]);
+    bar('chart-mmm-scenario',d.scenarios.map(s=>s.scenario),d.scenarios.map(s=>s.predicted_revenue),COLORS.slice(0,d.scenarios.length));
+    document.getElementById('mmm-table').innerHTML='<tr><th>Channel</th><th>Current %</th><th>Optimal %</th><th>Action</th><th>Budget Delta</th></tr>'+
+      d.allocation.map(a=>`<tr><td>${a.channel}</td><td>${a.current_pct}%</td><td>${a.optimal_pct}%</td><td><span class="badge ${a.budget_delta>0?'green':'red'}">${a.action}</span></td><td style="color:${a.budget_delta>0?'var(--green)':'var(--red)'}">₹${Math.abs(Math.round(a.budget_delta)).toLocaleString('en-IN')}</td></tr>`).join('');
+  }
+
+  if(id==='fore'){
+    const d=DATA.forecast;
+    document.getElementById('fore-metrics').innerHTML=
+      metric('Avg Monthly Growth',d.avg_monthly_growth+'%')+
+      metric('Festive Lift',d.festive_lift+'x')+
+      metric('QoQ Growth',d.qoq_growth+'%',d.qoq_growth<0?'⚠ Declining':'Growing',d.qoq_growth<0?'warn':'')+
+      metric('6M Forecast','₹'+(d.total_forecast_6m/1e9).toFixed(1)+'B');
+    const allL=[...d.historical.map(h=>h.month),...d.forecast.map(f=>f.month)];
+    line('chart-fore-main',allL,[
+      {label:'Historical',data:[...d.historical.map(h=>h.revenue),...d.forecast.map(()=>null)],borderColor:BLUE,backgroundColor:'rgba(0,217,255,0.06)',fill:true,tension:0.3,spanGaps:false},
+      {label:'Forecast',data:[...d.historical.map(()=>null),...d.forecast.map(f=>f.predicted_revenue)],borderColor:GOLD,backgroundColor:'rgba(255,215,0,0.05)',fill:true,tension:0.3,borderDash:[6,3],spanGaps:false}]);
+    bar('chart-fore-retention',d.retention_scenarios.map(r=>r.retention_rate),d.retention_scenarios.map(r=>r.estimated_revenue_impact),d.retention_scenarios.map(r=>r.estimated_revenue_impact>0?GREEN:RED));
+    multiBar('chart-fore-mix',d.channel_mix.map(m=>m.channel),[
+      {label:'Current %',data:d.channel_mix.map(m=>m.current_pct),backgroundColor:'rgba(255,255,255,0.06)'},
+      {label:'Projected %',data:d.channel_mix.map(m=>m.projected_pct),backgroundColor:BLUE}]);
+  }
+}
+renderPage('home');
+</script>
+</body>
+</html>

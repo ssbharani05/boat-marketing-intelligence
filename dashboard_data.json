@@ -1,0 +1,967 @@
+{
+  "rfm": {
+    "total_customers": 1000,
+    "avg_order_value": 6432.7,
+    "retention_rate": 30.8,
+    "segments": [
+      {
+        "rfm_segment": "\u26a0\ufe0f At Risk",
+        "count": 400,
+        "avg_recency": 277.67,
+        "avg_frequency": 1.06,
+        "avg_monetary": 3074.36,
+        "total_revenue": 1229743,
+        "revenue_pct": 19.12
+      },
+      {
+        "rfm_segment": "\u274c Lost",
+        "count": 8,
+        "avg_recency": 499.12,
+        "avg_frequency": 1.0,
+        "avg_monetary": 1537.38,
+        "total_revenue": 12299,
+        "revenue_pct": 0.19
+      },
+      {
+        "rfm_segment": "\ud83c\udfc6 Champions",
+        "count": 146,
+        "avg_recency": 187.97,
+        "avg_frequency": 5.87,
+        "avg_monetary": 16865.34,
+        "total_revenue": 2462340,
+        "revenue_pct": 38.28
+      },
+      {
+        "rfm_segment": "\ud83d\udc9a Loyal Customers",
+        "count": 253,
+        "avg_recency": 285.69,
+        "avg_frequency": 3.08,
+        "avg_monetary": 9028.91,
+        "total_revenue": 2284313,
+        "revenue_pct": 35.51
+      },
+      {
+        "rfm_segment": "\ud83d\ude34 Hibernating",
+        "count": 193,
+        "avg_recency": 415.02,
+        "avg_frequency": 1.0,
+        "avg_monetary": 2300.53,
+        "total_revenue": 444002,
+        "revenue_pct": 6.9
+      }
+    ],
+    "cities": [
+      {
+        "city": "Delhi",
+        "customers": 155,
+        "avg_monetary": 7521.52,
+        "avg_rfm_score": 9.24
+      },
+      {
+        "city": "Ahmedabad",
+        "customers": 130,
+        "avg_monetary": 6952.09,
+        "avg_rfm_score": 9.25
+      },
+      {
+        "city": "Mumbai",
+        "customers": 115,
+        "avg_monetary": 6817.58,
+        "avg_rfm_score": 9.15
+      },
+      {
+        "city": "Kolkata",
+        "customers": 140,
+        "avg_monetary": 6483.69,
+        "avg_rfm_score": 9.06
+      },
+      {
+        "city": "Hyderabad",
+        "customers": 118,
+        "avg_monetary": 6479.83,
+        "avg_rfm_score": 8.92
+      },
+      {
+        "city": "Chennai",
+        "customers": 117,
+        "avg_monetary": 5667.56,
+        "avg_rfm_score": 8.69
+      }
+    ],
+    "age_groups": [
+      {
+        "age_group": "18-24",
+        "customers": 346,
+        "avg_monetary": 6253.37,
+        "avg_frequency": 2.23
+      },
+      {
+        "age_group": "25-30",
+        "customers": 303,
+        "avg_monetary": 6602.05,
+        "avg_frequency": 2.33
+      },
+      {
+        "age_group": "31-35",
+        "customers": 202,
+        "avg_monetary": 6117.67,
+        "avg_frequency": 2.13
+      },
+      {
+        "age_group": "36-45",
+        "customers": 149,
+        "avg_monetary": 6931.82,
+        "avg_frequency": 2.37
+      }
+    ]
+  },
+  "attribution": {
+    "overall_roas": 211.0,
+    "best_channel": "Email",
+    "worst_channel": "YouTube Ads",
+    "channels": [
+      {
+        "channel": "Affiliate",
+        "total_conversions": 41417083,
+        "total_revenue": 95836605950,
+        "total_spend": 311199999.96,
+        "revenue_pct": 7.3,
+        "roas": 307.96,
+        "cac": 7.51,
+        "efficiency_score": 43.44
+      },
+      {
+        "channel": "Email",
+        "total_conversions": 125841575,
+        "total_revenue": 318867082251,
+        "total_spend": 435680000.04,
+        "revenue_pct": 24.28,
+        "roas": 731.88,
+        "cac": 3.46,
+        "efficiency_score": 96.56
+      },
+      {
+        "channel": "Google Search",
+        "total_conversions": 117272447,
+        "total_revenue": 287211470730,
+        "total_spend": 1369280000.04,
+        "revenue_pct": 21.87,
+        "roas": 209.75,
+        "cac": 11.68,
+        "efficiency_score": 50.67
+      },
+      {
+        "channel": "Influencer",
+        "total_conversions": 73098422,
+        "total_revenue": 192645710029,
+        "total_spend": 1244799999.96,
+        "revenue_pct": 14.67,
+        "roas": 154.76,
+        "cac": 17.03,
+        "efficiency_score": 31.06
+      },
+      {
+        "channel": "Instagram Ads",
+        "total_conversions": 113651407,
+        "total_revenue": 286916658567,
+        "total_spend": 1742720000.04,
+        "revenue_pct": 21.85,
+        "roas": 164.64,
+        "cac": 15.33,
+        "efficiency_score": 43.1
+      },
+      {
+        "channel": "YouTube Ads",
+        "total_conversions": 55707772,
+        "total_revenue": 131765022452,
+        "total_spend": 1120320000.0,
+        "revenue_pct": 10.03,
+        "roas": 117.61,
+        "cac": 20.11,
+        "efficiency_score": 21.32
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2024-01",
+        "total_spend": 648333333.34,
+        "total_revenue": 139738878378,
+        "total_conversions": 57332003,
+        "roas": 215.54,
+        "cac": 11.31
+      },
+      {
+        "month": "2024-03",
+        "total_spend": 648333333.34,
+        "total_revenue": 131287734456,
+        "total_conversions": 57452872,
+        "roas": 202.5,
+        "cac": 11.28
+      },
+      {
+        "month": "2024-04",
+        "total_spend": 324166666.67,
+        "total_revenue": 59960904262,
+        "total_conversions": 23904017,
+        "roas": 184.97,
+        "cac": 13.56
+      },
+      {
+        "month": "2024-05",
+        "total_spend": 324166666.67,
+        "total_revenue": 89686951276,
+        "total_conversions": 32032248,
+        "roas": 276.67,
+        "cac": 10.12
+      },
+      {
+        "month": "2024-06",
+        "total_spend": 324166666.67,
+        "total_revenue": 67438993074,
+        "total_conversions": 29958556,
+        "roas": 208.04,
+        "cac": 10.82
+      },
+      {
+        "month": "2024-07",
+        "total_spend": 324166666.67,
+        "total_revenue": 71248251584,
+        "total_conversions": 28319373,
+        "roas": 219.79,
+        "cac": 11.45
+      },
+      {
+        "month": "2024-08",
+        "total_spend": 324166666.67,
+        "total_revenue": 56406930455,
+        "total_conversions": 22873779,
+        "roas": 174.01,
+        "cac": 14.17
+      },
+      {
+        "month": "2024-09",
+        "total_spend": 324166666.67,
+        "total_revenue": 73400135406,
+        "total_conversions": 27939997,
+        "roas": 226.43,
+        "cac": 11.6
+      },
+      {
+        "month": "2024-10",
+        "total_spend": 453833333.33,
+        "total_revenue": 105506346562,
+        "total_conversions": 38545137,
+        "roas": 232.48,
+        "cac": 11.77
+      },
+      {
+        "month": "2024-11",
+        "total_spend": 453833333.33,
+        "total_revenue": 85513761718,
+        "total_conversions": 30889708,
+        "roas": 188.43,
+        "cac": 14.69
+      },
+      {
+        "month": "2024-12",
+        "total_spend": 453833333.33,
+        "total_revenue": 78777302731,
+        "total_conversions": 32368494,
+        "roas": 173.58,
+        "cac": 14.02
+      },
+      {
+        "month": "2025-01",
+        "total_spend": 324166666.67,
+        "total_revenue": 70403102812,
+        "total_conversions": 29834228,
+        "roas": 217.18,
+        "cac": 10.87
+      },
+      {
+        "month": "2025-02",
+        "total_spend": 324166666.67,
+        "total_revenue": 70281146211,
+        "total_conversions": 25480058,
+        "roas": 216.81,
+        "cac": 12.72
+      },
+      {
+        "month": "2025-03",
+        "total_spend": 324166666.67,
+        "total_revenue": 64824959837,
+        "total_conversions": 26812061,
+        "roas": 199.97,
+        "cac": 12.09
+      },
+      {
+        "month": "2025-04",
+        "total_spend": 324166666.67,
+        "total_revenue": 73912400625,
+        "total_conversions": 32914979,
+        "roas": 228.01,
+        "cac": 9.85
+      },
+      {
+        "month": "2025-05",
+        "total_spend": 324166666.67,
+        "total_revenue": 74854750592,
+        "total_conversions": 30331196,
+        "roas": 230.91,
+        "cac": 10.69
+      }
+    ]
+  },
+  "clv": {
+    "avg_clv": 1726.91,
+    "retained_clv": 5318.03,
+    "lost_clv": 128.55,
+    "clv_gap": 5189.48,
+    "tiers": [
+      {
+        "clv_tier": "\ud83e\udd47 Gold",
+        "count": 44,
+        "avg_clv_1yr": 6919.68,
+        "avg_clv_3yr": 8884.04,
+        "total_clv_3yr": 390897.72,
+        "portfolio_pct": 22.64
+      },
+      {
+        "clv_tier": "\ud83e\udd48 Silver",
+        "count": 208,
+        "avg_clv_1yr": 4213.44,
+        "avg_clv_3yr": 5409.55,
+        "total_clv_3yr": 1125187.17,
+        "portfolio_pct": 65.16
+      },
+      {
+        "clv_tier": "\ud83e\udd49 Bronze",
+        "count": 748,
+        "avg_clv_1yr": 880.87,
+        "avg_clv_3yr": 281.85,
+        "total_clv_3yr": 210821.69,
+        "portfolio_pct": 12.21
+      }
+    ],
+    "cities": [
+      {
+        "city": "Delhi",
+        "avg_clv_3yr": 2141.44,
+        "total_clv": 331923.91,
+        "count": 155
+      },
+      {
+        "city": "Ahmedabad",
+        "avg_clv_3yr": 1978.49,
+        "total_clv": 257204.25,
+        "count": 130
+      },
+      {
+        "city": "Mumbai",
+        "avg_clv_3yr": 1905.75,
+        "total_clv": 219160.82,
+        "count": 115
+      },
+      {
+        "city": "Hyderabad",
+        "avg_clv_3yr": 1805.77,
+        "total_clv": 213081.14,
+        "count": 118
+      },
+      {
+        "city": "Kolkata",
+        "avg_clv_3yr": 1720.85,
+        "total_clv": 240919.09,
+        "count": 140
+      },
+      {
+        "city": "Pune",
+        "avg_clv_3yr": 1423.26,
+        "total_clv": 155135.77,
+        "count": 109
+      }
+    ],
+    "age_groups": [
+      {
+        "age_group": "36-45",
+        "avg_clv_3yr": 1903.59,
+        "avg_aov": 2986.03,
+        "count": 149
+      },
+      {
+        "age_group": "25-30",
+        "avg_clv_3yr": 1810.53,
+        "avg_aov": 2819.38,
+        "count": 303
+      },
+      {
+        "age_group": "18-24",
+        "avg_clv_3yr": 1680.7,
+        "avg_aov": 2762.84,
+        "count": 346
+      },
+      {
+        "age_group": "31-35",
+        "avg_clv_3yr": 1550.31,
+        "avg_aov": 2950.53,
+        "count": 202
+      }
+    ]
+  },
+  "sentiment": {
+    "total_reviews": 500,
+    "avg_rating": 3.56,
+    "nps_proxy": 42.0,
+    "accuracy": 70.4,
+    "breakdown": [
+      {
+        "sentiment": "positive",
+        "count": 294,
+        "percentage": 58.8
+      },
+      {
+        "sentiment": "negative",
+        "count": 125,
+        "percentage": 25.0
+      },
+      {
+        "sentiment": "neutral",
+        "count": 81,
+        "percentage": 16.2
+      }
+    ],
+    "categories": [
+      {
+        "category": "Gaming",
+        "avg_compound": 0.26,
+        "avg_rating": 3.72,
+        "total_reviews": 60,
+        "positive_count": 41,
+        "negative_count": 11,
+        "sentiment_score": 26.0
+      },
+      {
+        "category": "Headphone",
+        "avg_compound": 0.29,
+        "avg_rating": 3.63,
+        "total_reviews": 101,
+        "positive_count": 60,
+        "negative_count": 25,
+        "sentiment_score": 29.0
+      },
+      {
+        "category": "Smartwatch",
+        "avg_compound": 0.26,
+        "avg_rating": 3.43,
+        "total_reviews": 95,
+        "positive_count": 56,
+        "negative_count": 25,
+        "sentiment_score": 26.0
+      },
+      {
+        "category": "Speaker",
+        "avg_compound": 0.26,
+        "avg_rating": 3.52,
+        "total_reviews": 95,
+        "positive_count": 56,
+        "negative_count": 24,
+        "sentiment_score": 26.0
+      },
+      {
+        "category": "TWS",
+        "avg_compound": 0.23,
+        "avg_rating": 3.71,
+        "total_reviews": 93,
+        "positive_count": 51,
+        "negative_count": 23,
+        "sentiment_score": 23.0
+      },
+      {
+        "category": "TWS Premium",
+        "avg_compound": 0.15,
+        "avg_rating": 3.32,
+        "total_reviews": 56,
+        "positive_count": 30,
+        "negative_count": 17,
+        "sentiment_score": 15.0
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2024-01",
+        "avg_compound": 0.389,
+        "avg_rating": 3.865,
+        "total_reviews": 37
+      },
+      {
+        "month": "2024-02",
+        "avg_compound": 0.172,
+        "avg_rating": 3.432,
+        "total_reviews": 37
+      },
+      {
+        "month": "2024-03",
+        "avg_compound": 0.448,
+        "avg_rating": 3.704,
+        "total_reviews": 27
+      },
+      {
+        "month": "2024-04",
+        "avg_compound": 0.138,
+        "avg_rating": 3.4,
+        "total_reviews": 30
+      },
+      {
+        "month": "2024-05",
+        "avg_compound": 0.364,
+        "avg_rating": 3.743,
+        "total_reviews": 35
+      },
+      {
+        "month": "2024-06",
+        "avg_compound": 0.238,
+        "avg_rating": 3.576,
+        "total_reviews": 33
+      },
+      {
+        "month": "2024-07",
+        "avg_compound": 0.016,
+        "avg_rating": 3.407,
+        "total_reviews": 27
+      },
+      {
+        "month": "2024-08",
+        "avg_compound": 0.3,
+        "avg_rating": 3.286,
+        "total_reviews": 21
+      },
+      {
+        "month": "2024-09",
+        "avg_compound": 0.247,
+        "avg_rating": 3.714,
+        "total_reviews": 28
+      },
+      {
+        "month": "2024-10",
+        "avg_compound": 0.303,
+        "avg_rating": 3.536,
+        "total_reviews": 28
+      },
+      {
+        "month": "2024-11",
+        "avg_compound": 0.182,
+        "avg_rating": 3.63,
+        "total_reviews": 27
+      },
+      {
+        "month": "2024-12",
+        "avg_compound": 0.274,
+        "avg_rating": 3.69,
+        "total_reviews": 29
+      },
+      {
+        "month": "2025-01",
+        "avg_compound": 0.304,
+        "avg_rating": 3.438,
+        "total_reviews": 32
+      },
+      {
+        "month": "2025-02",
+        "avg_compound": 0.198,
+        "avg_rating": 3.652,
+        "total_reviews": 23
+      },
+      {
+        "month": "2025-03",
+        "avg_compound": 0.093,
+        "avg_rating": 3.609,
+        "total_reviews": 23
+      },
+      {
+        "month": "2025-04",
+        "avg_compound": 0.445,
+        "avg_rating": 4.136,
+        "total_reviews": 22
+      },
+      {
+        "month": "2025-05",
+        "avg_compound": 0.063,
+        "avg_rating": 2.903,
+        "total_reviews": 31
+      },
+      {
+        "month": "2025-06",
+        "avg_compound": 0.309,
+        "avg_rating": 3.3,
+        "total_reviews": 10
+      }
+    ]
+  },
+  "mmm": {
+    "model_r2": 0.9439,
+    "monthly_budget": 334810582,
+    "channels": [
+      {
+        "channel": "Influencer",
+        "coefficient": 15902045.261597127,
+        "p_value": 1.0462051587541548e-10,
+        "roi_contribution": 1.01
+      },
+      {
+        "channel": "Affiliate",
+        "coefficient": 13081266.945241306,
+        "p_value": 1.0462158508649079e-10,
+        "roi_contribution": 0.83
+      },
+      {
+        "channel": "YouTube Ads",
+        "coefficient": 3384993.211061555,
+        "p_value": 1.0458940151900757e-10,
+        "roi_contribution": 0.21
+      },
+      {
+        "channel": "Instagram Ads",
+        "coefficient": -6875717.171418183,
+        "p_value": 1.0459727838224181e-10,
+        "roi_contribution": -0.44
+      },
+      {
+        "channel": "Google Search",
+        "coefficient": -8003844.583481916,
+        "p_value": 1.0463388720922553e-10,
+        "roi_contribution": -0.51
+      },
+      {
+        "channel": "Email",
+        "coefficient": -10824633.804871058,
+        "p_value": 1.0462579946236247e-10,
+        "roi_contribution": -0.69
+      }
+    ],
+    "allocation": [
+      {
+        "channel": "Instagram Ads",
+        "current_pct": 28.0,
+        "optimal_pct": 5.0,
+        "current_budget": 93746963,
+        "optimal_budget": 16740529,
+        "budget_delta": -77006434,
+        "action": "Decrease"
+      },
+      {
+        "channel": "Google Search",
+        "current_pct": 22.0,
+        "optimal_pct": 5.0,
+        "current_budget": 73658328,
+        "optimal_budget": 16740529,
+        "budget_delta": -56917799,
+        "action": "Decrease"
+      },
+      {
+        "channel": "YouTube Ads",
+        "current_pct": 18.0,
+        "optimal_pct": 10.46,
+        "current_budget": 60265905,
+        "optimal_budget": 35021187,
+        "budget_delta": -25244718,
+        "action": "Decrease"
+      },
+      {
+        "channel": "Influencer",
+        "current_pct": 20.0,
+        "optimal_pct": 49.13,
+        "current_budget": 66962116,
+        "optimal_budget": 164492439,
+        "budget_delta": 97530323,
+        "action": "Increase"
+      },
+      {
+        "channel": "Email",
+        "current_pct": 7.0,
+        "optimal_pct": 5.0,
+        "current_budget": 23436741,
+        "optimal_budget": 16740529,
+        "budget_delta": -6696212,
+        "action": "Decrease"
+      },
+      {
+        "channel": "Affiliate",
+        "current_pct": 5.0,
+        "optimal_pct": 40.41,
+        "current_budget": 16740529,
+        "optimal_budget": 135296956,
+        "budget_delta": 118556427,
+        "action": "Increase"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "Budget Cut 20%",
+        "budget": 267848466,
+        "predicted_revenue": 2411113598,
+        "predicted_roas": 9.0
+      },
+      {
+        "scenario": "Current Budget",
+        "budget": 334810582,
+        "predicted_revenue": 2427364979,
+        "predicted_roas": 7.25
+      },
+      {
+        "scenario": "Budget Increase 20%",
+        "budget": 401772699,
+        "predicted_revenue": 2443616359,
+        "predicted_roas": 6.08
+      },
+      {
+        "scenario": "Budget Increase 50%",
+        "budget": 502215874,
+        "predicted_revenue": 2467993429,
+        "predicted_roas": 4.91
+      }
+    ]
+  },
+  "forecast": {
+    "avg_monthly_growth": 2.28,
+    "festive_lift": 1.63,
+    "qoq_growth": -2.96,
+    "total_forecast_6m": 16176883045,
+    "historical": [
+      {
+        "month": "2024-01",
+        "revenue": 2380964707,
+        "marketing_spend": 265413577,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-01",
+        "revenue": 2688084339,
+        "marketing_spend": 330921491,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-03",
+        "revenue": 2580182533,
+        "marketing_spend": 328936939,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-03",
+        "revenue": 2239101323,
+        "marketing_spend": 301554059,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-04",
+        "revenue": 2334262701,
+        "marketing_spend": 260338974,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-05",
+        "revenue": 2253327237,
+        "marketing_spend": 251578745,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-06",
+        "revenue": 2257237907,
+        "marketing_spend": 311333297,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-07",
+        "revenue": 2434389303,
+        "marketing_spend": 319037697,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-08",
+        "revenue": 2485541421,
+        "marketing_spend": 284341407,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-09",
+        "revenue": 2521106983,
+        "marketing_spend": 321767427,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-10",
+        "revenue": 4110477194,
+        "marketing_spend": 566597516,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-11",
+        "revenue": 3945653652,
+        "marketing_spend": 487441082,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2024-12",
+        "revenue": 3800926245,
+        "marketing_spend": 468314433,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-01",
+        "revenue": 2307288043,
+        "marketing_spend": 309998243,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-02",
+        "revenue": 2501490270,
+        "marketing_spend": 282195399,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-03",
+        "revenue": 2250811855,
+        "marketing_spend": 287812239,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-04",
+        "revenue": 2525788475,
+        "marketing_spend": 315699641,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      },
+      {
+        "month": "2025-05",
+        "revenue": 2628807971,
+        "marketing_spend": 333308317,
+        "gross_margin_pct": 28.6,
+        "is_forecast": false
+      }
+    ],
+    "forecast": [
+      {
+        "month": "2025-06",
+        "predicted_revenue": 2552980253,
+        "lower_bound": 2348741832,
+        "upper_bound": 2757218673,
+        "is_forecast": true,
+        "predicted_spend": 372460649,
+        "predicted_roas": 6.85
+      },
+      {
+        "month": "2025-07",
+        "predicted_revenue": 2264691758,
+        "lower_bound": 2083516417,
+        "upper_bound": 2445867098,
+        "is_forecast": true,
+        "predicted_spend": 311738876,
+        "predicted_roas": 7.26
+      },
+      {
+        "month": "2025-08",
+        "predicted_revenue": 2368330816,
+        "lower_bound": 2178864351,
+        "upper_bound": 2557797282,
+        "is_forecast": true,
+        "predicted_spend": 291095457,
+        "predicted_roas": 8.14
+      },
+      {
+        "month": "2025-09",
+        "predicted_revenue": 2407811611,
+        "lower_bound": 2215186682,
+        "upper_bound": 2600436540,
+        "is_forecast": true,
+        "predicted_spend": 345495144,
+        "predicted_roas": 6.97
+      },
+      {
+        "month": "2025-10",
+        "predicted_revenue": 3243895743,
+        "lower_bound": 2984384083,
+        "upper_bound": 3503407402,
+        "is_forecast": true,
+        "predicted_spend": 456038486,
+        "predicted_roas": 7.11
+      },
+      {
+        "month": "2025-11",
+        "predicted_revenue": 3339172864,
+        "lower_bound": 3072039035,
+        "upper_bound": 3606306693,
+        "is_forecast": true,
+        "predicted_spend": 431217762,
+        "predicted_roas": 7.74
+      }
+    ],
+    "retention_scenarios": [
+      {
+        "retention_rate": "30%",
+        "retained_customers": 4500000,
+        "estimated_revenue_impact": -2918671500
+      },
+      {
+        "retention_rate": "35%",
+        "retained_customers": 5250000,
+        "estimated_revenue_impact": -2155116750
+      },
+      {
+        "retention_rate": "40%",
+        "retained_customers": 6000000,
+        "estimated_revenue_impact": -1391562000
+      },
+      {
+        "retention_rate": "45%",
+        "retained_customers": 6750000,
+        "estimated_revenue_impact": -628007250
+      },
+      {
+        "retention_rate": "50%",
+        "retained_customers": 7500000,
+        "estimated_revenue_impact": 135547500
+      }
+    ],
+    "channel_mix": [
+      {
+        "channel": "Online (Amazon/Flipkart)",
+        "current_pct": 55.6,
+        "projected_pct": 50.0,
+        "trend": "Declining"
+      },
+      {
+        "channel": "D2C Website",
+        "current_pct": 15.0,
+        "projected_pct": 20.0,
+        "trend": "Growing"
+      },
+      {
+        "channel": "Offline Retail",
+        "current_pct": 24.4,
+        "projected_pct": 22.0,
+        "trend": "Stable"
+      },
+      {
+        "channel": "Quick Commerce",
+        "current_pct": 5.0,
+        "projected_pct": 8.0,
+        "trend": "Emerging"
+      }
+    ]
+  }
+}
